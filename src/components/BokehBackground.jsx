@@ -10,7 +10,7 @@ function BokehBackground() {
             duration: 15 + Math.random() * 20,
             delay: Math.random() * 10,
             opacity: 0.03 + Math.random() * 0.08,
-            hue: 340 + Math.random() * 30, // Pink to red range
+            hue: 40 + Math.random() * 20, // Golden yellow to amber range
         }))
     }, [])
 

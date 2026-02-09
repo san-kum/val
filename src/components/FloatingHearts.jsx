@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 
-const HEART_EMOJIS = ['💕', '💗', '💖', '💝', '💓', '🩷', '✨', '💫']
+const HEART_EMOJIS = ['🌻', '🌼', '✨', '🌸', '💛', '🌾', '☀️', '💫']
 
 function FloatingHearts({ intensity = 1 }) {
     // Generate random hearts on mount

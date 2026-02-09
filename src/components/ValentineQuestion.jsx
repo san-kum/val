@@ -114,7 +114,7 @@ function ValentineQuestion({ name, noCount, onYes, onNo }) {
 
     return (
         <div className="valentine-question">
-            <div className="question-emoji">💝</div>
+            <div className="question-emoji">🌻</div>
 
             <div className="sparkle-container" aria-hidden="true">
                 <span className="sparkle">✨</span>

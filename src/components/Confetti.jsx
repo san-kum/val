@@ -1,9 +1,9 @@
 import { useState, useEffect, useCallback } from 'react'
 
 const CONFETTI_COLORS = [
-    '#ff6b9d', '#c44569', '#ff9a9e', '#ffd1dc',
-    '#ffb6c1', '#e75480', '#f8b4d9', '#ff69b4',
-    '#ffc0cb', '#db7093'
+    '#FFC107', '#FFB300', '#FFA000', '#FF8F00',
+    '#FFD54F', '#FFEB3B', '#FFE082', '#F57F17',
+    '#FFCA28', '#FFB74D'
 ]
 
 const CONFETTI_SHAPES = ['circle', 'square', 'heart']

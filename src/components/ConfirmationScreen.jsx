@@ -77,7 +77,7 @@ function ConfirmationScreen({ name }) {
             )}
 
             <div className="confirmation-emoji-row" aria-hidden="true">
-                <span>💐</span>
+                <span>🌻</span>
                 <span>🍫</span>
                 <span>💝</span>
             </div>

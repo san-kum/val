@@ -1,0 +1,598 @@
+/* CSS Reset & Global Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Sunset Rose - Warm & Luxurious Palette */
+  --bg-gradient-1: #2D1B2D;
+  --bg-gradient-2: #3D2238;
+  --bg-gradient-3: #4A2040;
+  --bg-gradient-4: #5C2848;
+
+  --text-primary: #FFF5F7;
+  --text-secondary: #E8C4CC;
+  --text-warm: #FFB4C2;
+
+  --accent-primary: #FF6B8A;
+  --accent-secondary: #FF8FA3;
+  --accent-tertiary: #FFAAB8;
+  --accent-glow: rgba(255, 107, 138, 0.5);
+
+  --card-bg: rgba(255, 250, 252, 0.92);
+  --card-border: rgba(255, 180, 194, 0.3);
+
+  --button-yes-start: #FF5277;
+  --button-yes-end: #FF8FA3;
+  --button-no-bg: rgba(255, 240, 245, 0.9);
+  --button-no-text: #8B4A5A;
+
+  --shadow-soft: rgba(255, 82, 119, 0.25);
+  --shadow-medium: rgba(255, 82, 119, 0.4);
+  --shadow-glow: rgba(255, 143, 163, 0.5);
+
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+
+  /* Animation */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease-out;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-family);
+  background: linear-gradient(135deg,
+      var(--bg-gradient-1) 0%,
+      var(--bg-gradient-2) 25%,
+      var(--bg-gradient-3) 50%,
+      var(--bg-gradient-4) 75%,
+      var(--bg-gradient-2) 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  position: relative;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+  position: relative;
+  z-index: 1;
+}
+
+/* Floating hearts background */
+.floating-hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.floating-heart {
+  position: absolute;
+  opacity: 0.25;
+  animation: floatUp linear infinite;
+  font-size: 1.5rem;
+}
+
+/* Bokeh Background - Soft focus circles for depth */
+.bokeh-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bokeh-circle {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  left: var(--x);
+  top: var(--y);
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      hsla(var(--hue), 70%, 70%, var(--opacity)) 0%,
+      hsla(var(--hue), 70%, 60%, calc(var(--opacity) * 0.5)) 50%,
+      transparent 70%);
+  animation: bokehFloat var(--duration) ease-in-out infinite;
+  animation-delay: var(--delay);
+  filter: blur(1px);
+}
+
+@keyframes bokehFloat {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: var(--opacity);
+  }
+
+  25% {
+    transform: translate(30px, -20px) scale(1.1);
+  }
+
+  50% {
+    transform: translate(-20px, 30px) scale(0.9);
+    opacity: calc(var(--opacity) * 1.5);
+  }
+
+  75% {
+    transform: translate(20px, 10px) scale(1.05);
+  }
+}
+
+/* Glow Rings - Pulsing ambient rings */
+.glow-rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.glow-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ring-1 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, transparent 60%, rgba(255, 107, 138, 0.12) 100%);
+  animation: ringPulse 3s ease-in-out infinite;
+}
+
+.ring-2 {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, transparent 65%, rgba(255, 143, 163, 0.08) 100%);
+  animation: ringPulse 3s ease-in-out infinite 0.5s;
+}
+
+.ring-3 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, transparent 70%, rgba(255, 170, 184, 0.05) 100%);
+  animation: ringPulse 3s ease-in-out infinite 1s;
+}
+
+@keyframes ringPulse {
+
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+  outline: 3px solid var(--accent-tertiary);
+  outline-offset: 3px;
+}
+
+/* Button base styles */
+button {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: 50px;
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal),
+    background-color var(--transition-fast);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Animations */
+@keyframes gradientShift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.25;
+  }
+
+  90% {
+    opacity: 0.25;
+  }
+
+  100% {
+    transform: translateY(-100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heartBeat {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  15% {
+    transform: scale(1.2);
+  }
+
+  30% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.1);
+  }
+
+  60% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 4px 20px var(--shadow-soft);
+  }
+
+  50% {
+    box-shadow: 0 4px 30px var(--shadow-glow);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes gentleGlow {
+
+  0%,
+  100% {
+    filter: drop-shadow(0 0 8px var(--accent-glow));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 15px var(--accent-glow));
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes sparkle {
+
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* Confetti Styles */
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.confetti-particle {
+  position: absolute;
+  left: var(--x);
+  top: -20px;
+  width: var(--size);
+  height: var(--size);
+  background: var(--color);
+  animation: confettiFall 3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation-delay: var(--delay);
+  opacity: 0;
+}
+
+.confetti-circle {
+  border-radius: 50%;
+}
+
+.confetti-square {
+  border-radius: 2px;
+}
+
+.confetti-heart {
+  background: transparent;
+}
+
+.confetti-heart::before,
+.confetti-heart::after {
+  content: '';
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  background: var(--color);
+  border-radius: 50%;
+}
+
+.confetti-heart::before {
+  top: calc(var(--size) * -0.5);
+  left: 0;
+}
+
+.confetti-heart::after {
+  top: 0;
+  left: calc(var(--size) * -0.5);
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) translateX(0) rotate(var(--rotation)) scale(0);
+  }
+
+  10% {
+    opacity: 1;
+    transform: translateY(50px) translateX(calc(var(--speedX) * 10px)) rotate(calc(var(--rotation) + var(--rotationSpeed) * 20deg)) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(100vh) translateX(calc(var(--speedX) * 100px)) rotate(calc(var(--rotation) + var(--rotationSpeed) * 360deg)) scale(0.5);
+  }
+}
+
+/* Sparkle Stars */
+.sparkles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.sparkle-star {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  animation: sparkleTwinkle var(--duration) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.sparkle-star::before,
+.sparkle-star::after {
+  content: '';
+  position: absolute;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 182, 193, 0.7));
+  border-radius: 50%;
+}
+
+.sparkle-star::before {
+  width: 100%;
+  height: 30%;
+  top: 35%;
+  left: 0;
+  border-radius: 50px;
+}
+
+.sparkle-star::after {
+  width: 30%;
+  height: 100%;
+  top: 0;
+  left: 35%;
+  border-radius: 50px;
+}
+
+@keyframes sparkleTwinkle {
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+/* Card Shake Animation */
+@keyframes cardShake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-5px);
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.card.shake {
+  animation: cardShake 0.5s ease-in-out;
+}
+
+/* Enhanced Glow Pulse */
+@keyframes glowPulse {
+
+  0%,
+  100% {
+    box-shadow:
+      0 10px 40px rgba(176, 74, 96, 0.15),
+      0 4px 12px rgba(0, 0, 0, 0.05),
+      0 0 30px rgba(176, 74, 96, 0.05);
+  }
+
+  50% {
+    box-shadow:
+      0 10px 50px rgba(176, 74, 96, 0.25),
+      0 4px 12px rgba(0, 0, 0, 0.05),
+      0 0 50px rgba(176, 74, 96, 0.15);
+  }
+}
+
+/* Rainbow Border for Confirmation */
+@keyframes rainbowBorder {
+  0% {
+    border-color: #ff6b9d;
+  }
+
+  25% {
+    border-color: #c44569;
+  }
+
+  50% {
+    border-color: #ff9a9e;
+  }
+
+  75% {
+    border-color: #e75480;
+  }
+
+  100% {
+    border-color: #ff6b9d;
+  }
+}
+
+/* Floating Animation Enhanced */
+@keyframes floatEnhanced {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  25% {
+    transform: translateY(-8px) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(0deg);
+  }
+
+  75% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}

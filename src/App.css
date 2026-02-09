@@ -1,0 +1,654 @@
+/* App Container */
+.app {
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+  padding: 0 var(--spacing-sm);
+}
+
+/* Card - Glassmorphism Design */
+.card {
+  background: rgba(253, 248, 249, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 32px;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  box-shadow:
+    0 8px 32px rgba(176, 74, 96, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(176, 74, 96, 0.05);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle inner glow overlay */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at 50% 0%,
+      rgba(255, 255, 255, 0.3) 0%,
+      transparent 50%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 40px rgba(176, 74, 96, 0.18),
+    0 4px 12px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(176, 74, 96, 0.05);
+}
+
+.card.celebration {
+  animation: glowPulse 2s ease-in-out infinite, celebrationShimmer 3s linear infinite;
+  border: 2px solid rgba(176, 74, 96, 0.3);
+}
+
+@keyframes celebrationShimmer {
+  0% {
+    border-color: rgba(255, 107, 157, 0.4);
+  }
+
+  25% {
+    border-color: rgba(196, 69, 105, 0.4);
+  }
+
+  50% {
+    border-color: rgba(255, 154, 158, 0.4);
+  }
+
+  75% {
+    border-color: rgba(231, 84, 128, 0.4);
+  }
+
+  100% {
+    border-color: rgba(255, 107, 157, 0.4);
+  }
+}
+
+/* Card Text Colors - Dark text on light card */
+.card {
+  --card-text-primary: #3D2832;
+  --card-text-secondary: #5A4048;
+}
+
+.card .question-text,
+.card .confirmation-title {
+  color: var(--card-text-primary);
+}
+
+.card .micro-copy,
+.card .confirmation-message,
+.card .rejection-counter,
+.card .love-meter-label,
+.card .song-subtitle {
+  color: var(--card-text-secondary);
+}
+
+/* Mouse Trail */
+.mouse-trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.trail-heart {
+  position: fixed;
+  font-size: 1.2rem;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  filter: drop-shadow(0 0 4px var(--accent-glow));
+}
+
+/* Valentine Question Styles */
+.valentine-question {
+  animation: scaleIn var(--transition-slow) ease-out;
+}
+
+.question-emoji {
+  font-size: 3.5rem;
+  margin-bottom: var(--spacing-sm);
+  animation: float 3s ease-in-out infinite, gentleGlow 2s ease-in-out infinite;
+  display: inline-block;
+  filter: drop-shadow(0 0 12px var(--accent-glow));
+}
+
+.question-text {
+  font-size: clamp(1.2rem, 5vw, 1.8rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-md);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  min-height: 3em;
+}
+
+.cursor {
+  animation: blink 1s step-end infinite;
+  color: var(--accent-primary);
+  font-weight: 300;
+}
+
+@keyframes blink {
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.name-highlight {
+  display: block;
+  margin-top: var(--spacing-xs);
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.micro-copy {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-md);
+  min-height: 1.5em;
+  transition: all var(--transition-normal);
+  font-weight: 400;
+}
+
+.rejection-counter {
+  margin-top: var(--spacing-sm);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+/* Decorative sparkles */
+.sparkle-container {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-sm);
+}
+
+.sparkle {
+  font-size: 0.7rem;
+  animation: sparkle 1.5s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+.sparkle:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.sparkle:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.sparkle:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+.sparkle:nth-child(4) {
+  animation-delay: 0.9s;
+}
+
+.sparkle:nth-child(5) {
+  animation-delay: 1.2s;
+}
+
+/* Button Container */
+.buttons-container {
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  position: relative;
+  min-height: 70px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+}
+
+.buttons-container.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Yes Button - Premium 3D Design */
+.btn-yes {
+  background: linear-gradient(135deg, var(--button-yes-start) 0%, var(--button-yes-end) 100%);
+  color: white;
+  box-shadow:
+    0 4px 15px var(--shadow-soft),
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 2;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.btn-yes:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 8px 25px var(--shadow-medium),
+    0 4px 8px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.btn-yes:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow:
+    0 2px 10px var(--shadow-soft),
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-text {
+  position: relative;
+  z-index: 2;
+}
+
+.btn-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.4),
+      transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-yes:hover .btn-shine {
+  left: 100%;
+}
+
+.btn-yes:hover {
+  box-shadow: 0 8px 30px var(--shadow-medium);
+}
+
+.btn-yes.prominent {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* No Button */
+.btn-no {
+  background: var(--button-no-bg);
+  color: var(--button-no-text);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition:
+    left 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    top 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background var(--transition-fast);
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.btn-no:hover {
+  background: #ECD8DD;
+}
+
+.btn-no.evading {
+  position: absolute;
+}
+
+/* Confirmation Screen */
+.confirmation-screen {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.5s ease;
+}
+
+.confirmation-screen.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.confirmation-heart {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-sm);
+  animation: heartBeat 1.2s ease-in-out infinite;
+  display: inline-block;
+  filter: drop-shadow(0 0 20px var(--accent-glow));
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.confirmation-heart:hover {
+  transform: scale(1.1);
+}
+
+.confirmation-heart:active {
+  transform: scale(0.95);
+}
+
+.heart-counter {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--accent-primary);
+  color: white;
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+  animation: scaleIn 0.3s ease;
+}
+
+.confirmation-title {
+  font-size: clamp(1.5rem, 6vw, 2.2rem);
+  font-weight: 700;
+  color: var(--accent-primary);
+  margin-bottom: var(--spacing-sm);
+  letter-spacing: -0.02em;
+}
+
+.confirmation-message {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 320px;
+  margin: 0 auto var(--spacing-md);
+  line-height: 1.6;
+}
+
+.confirmation-message strong {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+/* Love Meter */
+.love-meter {
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-sm);
+  background: rgba(176, 74, 96, 0.08);
+  border-radius: 16px;
+}
+
+.love-meter-label {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.love-meter-bar {
+  height: 6px;
+  background: rgba(176, 74, 96, 0.15);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: var(--spacing-xs);
+}
+
+.love-meter-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  border-radius: 10px;
+  animation: fillMeter 2s ease-out 0.5s forwards;
+}
+
+@keyframes fillMeter {
+  to {
+    width: 100%;
+  }
+}
+
+.love-meter-text {
+  font-size: 0.85rem;
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+/* Song Button & Container */
+.song-btn {
+  background: linear-gradient(135deg, var(--button-yes-start) 0%, var(--button-yes-end) 100%);
+  color: white;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-weight: 600;
+  box-shadow: 0 4px 15px var(--shadow-soft);
+  margin-bottom: var(--spacing-md);
+  transition: all var(--transition-normal);
+}
+
+.song-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 25px var(--shadow-medium);
+}
+
+.song-container {
+  margin-bottom: var(--spacing-md);
+  animation: fadeIn 0.5s ease-out;
+}
+
+.song-card {
+  background: rgba(176, 74, 96, 0.06);
+  border-radius: 16px;
+  padding: var(--spacing-md);
+  border: 1px solid var(--card-border);
+}
+
+.song-emoji {
+  font-size: 2rem;
+  margin-bottom: var(--spacing-xs);
+  animation: float 2s ease-in-out infinite;
+}
+
+.song-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.song-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.spotify-embed {
+  border-radius: 12px;
+  margin-top: var(--spacing-xs);
+}
+
+.confirmation-emoji-row {
+  font-size: 1.8rem;
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  animation: fadeIn 0.5s ease-out 0.3s both;
+}
+
+.confirmation-emoji-row span {
+  animation: float 2.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(176, 74, 96, 0.25));
+}
+
+.confirmation-emoji-row span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.confirmation-emoji-row span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.confirmation-emoji-row span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* ========== MOBILE RESPONSIVE ========== */
+@media (max-width: 600px) {
+  .app {
+    padding: 0 var(--spacing-xs);
+  }
+
+  .card {
+    padding: var(--spacing-lg) var(--spacing-sm);
+    border-radius: 24px;
+    margin: var(--spacing-xs);
+  }
+
+  .question-emoji {
+    font-size: 3rem;
+  }
+
+  .question-text {
+    font-size: 1.1rem;
+    min-height: 2.5em;
+  }
+
+  .micro-copy {
+    font-size: 0.85rem;
+  }
+
+  .sparkle-container {
+    gap: 4px;
+  }
+
+  .sparkle {
+    font-size: 0.6rem;
+  }
+
+  .buttons-container {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    min-height: 120px;
+  }
+
+  button {
+    width: 100%;
+    max-width: 180px;
+    font-size: 0.9rem;
+    padding: 12px 20px;
+  }
+
+  .btn-no.evading {
+    width: auto;
+    max-width: none;
+  }
+
+  .confirmation-heart {
+    font-size: 3.5rem;
+  }
+
+  .confirmation-title {
+    font-size: 1.4rem;
+  }
+
+  .confirmation-message {
+    font-size: 0.9rem;
+    padding: 0 var(--spacing-xs);
+  }
+
+  .love-meter {
+    padding: var(--spacing-xs);
+  }
+
+  .love-meter-label {
+    font-size: 0.65rem;
+  }
+
+  .love-meter-bar {
+    height: 5px;
+  }
+
+  .love-meter-text {
+    font-size: 0.8rem;
+  }
+
+  .song-btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+
+  .song-card {
+    padding: var(--spacing-sm);
+  }
+
+  .song-emoji {
+    font-size: 1.5rem;
+  }
+
+  .song-title {
+    font-size: 0.9rem;
+  }
+
+  .song-subtitle {
+    font-size: 0.75rem;
+  }
+
+  .spotify-embed {
+    height: 80px;
+  }
+
+  .confirmation-emoji-row {
+    font-size: 1.5rem;
+    gap: var(--spacing-xs);
+  }
+
+  .mouse-trail {
+    display: none;
+  }
+
+  .rejection-counter {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .card {
+    padding: var(--spacing-md) var(--spacing-xs);
+    border-radius: 20px;
+  }
+
+  .question-emoji {
+    font-size: 2.5rem;
+  }
+
+  .question-text {
+    font-size: 1rem;
+  }
+
+  .confirmation-heart {
+    font-size: 3rem;
+  }
+
+  .confirmation-title {
+    font-size: 1.2rem;
+  }
+
+  button {
+    max-width: 160px;
+    padding: 10px 16px;
+  }
+}
